@@ -1,0 +1,49 @@
+<script>
+var audi = [
+    ["R1S1", "R1S2", "R1S3"],
+    ["R2S1", "R2S2", "R2S3"],
+    ["R3S1", "R3S2", "R3S3"]
+];
+
+function printSeats() {
+    var seats = "";
+
+    for (var i = 0; i < audi.length; i++) {
+        for (var j = 0; j < audi[i].length; j++) {
+            seats += audi[i][j] + " ";
+        }
+        seats += "\n";
+    }
+
+    return seats;
+}
+
+var selectedOption = prompt(
+    "0. Exit\n" +
+    "1. Book your seat"
+);
+
+if (selectedOption === "1") {
+
+    alert(printSeats());
+
+    var r = parseInt(prompt("Select row (1-3)"));
+
+    while (isNaN(r) || r < 1 || r > audi.length) {
+        r = parseInt(prompt("Invalid row. Select row again (1-3)"));
+    }
+
+    var c = parseInt(prompt("Select column (1-3)"));
+
+    while (isNaN(c) || c < 1 || c > audi[r - 1].length) {
+        c = parseInt(prompt("Invalid column. Select column again (1-3)"));
+    }
+
+    if (audi[r - 1][c - 1] === "X") {
+        alert("Already booked");
+    } else {
+        audi[r - 1][c - 1] = "X";
+        alert(printSeats());
+    }
+}
+</script>
